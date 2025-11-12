@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Companion App</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="app-wrapper">
+      <!-- <header id="app-header">
+        <button id="exit-button" class="header-btn" title="Sair">
+          &larr; Sair
+        </button>
+        <span class="title">Companion App</span>
+      </header> -->
+
+      <main id="content-area">
+        <div id="placeholder">
+          <h1>Você não está conectado com sua TV 3.0</h1>
+          <button id="connect-remote-device-button">Conectar à TV 3.0</button>
+        </div>
+        <iframe
+          id="page-frame"
+          src="about:blank"
+          frameborder="0"
+          allow="fullscreen"
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen
+        ></iframe>
+      </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

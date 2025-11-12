@@ -1,0 +1,14 @@
+{
+  "name": "companionapp",
+  "version": "1.0.0",
+  "description": "Remote Decide WebApp para TV3.0",
+  "main": "js/main.js",
+  "scripts": {
+    "start": "http-server . -c-1 && google-chrome --autoplay-policy=no-user-gesture-required"
+  },
+  "author": "MotaDev",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

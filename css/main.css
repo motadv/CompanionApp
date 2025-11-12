@@ -1,0 +1,117 @@
+/* ============================================
+ * CSS Principal do Companion App (Wrapper)
+ * ============================================
+ */
+
+/* --- Reset Básico e Padrões Mobile --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Remove o brilho azul ao tocar em botões no mobile */
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    /* Impede o scroll da página principal (o scroll deve ocorrer SÓ no iframe) */
+    overflow: hidden; 
+    background-color: #f0f2f5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout Principal do Wrapper --- */
+#app-wrapper {
+    display: flex;
+    flex-direction: column; /* Organiza filhos verticalmente (header > main) */
+    height: 100vh; /* Ocupa 100% da altura da tela */
+    background: #fff;
+}
+
+/* --- Cabeçalho --- */
+#app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #007bff;
+    color: white;
+    flex-shrink: 0; /* Impede que o header encolha */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10; /* Garante que o header fique sobre o conteúdo */
+}
+
+#app-header .title {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.header-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* --- Área de Conteúdo Principal --- */
+#content-area {
+    /* Ocupa todo o espaço vertical restante */
+    flex-grow: 1;
+    position: relative; /* Necessário para posicionar o iframe e o placeholder */
+    overflow: hidden; /* Garante que o iframe não vaze */
+    background-color: #f4f4f4; /* Cor de fundo enquanto o iframe carrega */
+}
+
+/* --- Placeholder (Estado Inicial) --- */
+#placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* --- O Iframe --- */
+#page-frame {
+    /* Ocupa 100% da área de conteúdo */
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none; /* Começa escondido por padrão */
+}
+
+/* --- Classes de Gerenciamento de Estado --- */
+
+/* Estado 1: Inicial (Sem página carregada) */
+.state-initial #placeholder {
+    display: flex;
+}
+.state-initial #page-frame {
+    display: none;
+}
+/* Esconde botões do header, mas mantém o espaço */
+.state-initial #exit-button,
+.state-initial #send-event-button {
+    visibility: hidden; 
+}
+
+
+/* Estado 2: Página Carregada */
+.state-loaded #placeholder {
+    display: none;
+}
+.state-loaded #page-frame {
+    display: block;
+}
+.state-loaded #exit-button,
+.state-loaded #send-event-button {
+    visibility: visible;
+}
